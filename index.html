@@ -4,379 +4,180 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aqib Walayat - Resume</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
         body {
-            background-color: #f5f5f5;
-            color: #333;
+            font-family: Arial, sans-serif;
             line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 1000px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 20px;
-            background-color: white;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            color: #333;
         }
-        
-        header {
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 20px;
+        }
+        .contact-info {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #4285f4;
+            flex-wrap: wrap;
+            gap: 15px;
             margin-bottom: 20px;
         }
-        
-        .name-title h1 {
-            font-size: 2.5rem;
-            color: #4285f4;
-            margin-bottom: 5px;
+        .contact-item {
+            display: flex;
+            align-items: center;
         }
-        
-        .name-title p {
-            font-size: 1.1rem;
-            color: #555;
-            max-width: 600px;
-        }
-        
-        .contact-info {
-            text-align: right;
-        }
-        
-        .contact-info p {
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
-        
-        .contact-info a {
-            color: #4285f4;
-            text-decoration: none;
-        }
-        
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-        
-        section {
+        .section {
             margin-bottom: 25px;
         }
-        
-        h2 {
-            font-size: 1.5rem;
-            color: #4285f4;
-            margin-bottom: 15px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid #ddd;
-        }
-        
         .skills-container {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-top: 10px;
         }
-        
-        .skill-tag {
-            background-color: #e8f0fe;
-            color: #4285f4;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
+        .skill {
+            background-color: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 4px;
         }
-        
-        .certification-item {
-            margin-bottom: 10px;
-            padding-left: 20px;
-            position: relative;
-        }
-        
-        .certification-item:before {
-            content: "•";
-            color: #4285f4;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-        
-        .summary {
-            text-align: justify;
-            margin-bottom: 20px;
-        }
-        
         .experience-item, .education-item {
             margin-bottom: 20px;
-            padding-left: 20px;
-            border-left: 3px solid #4285f4;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
         }
-        
-        .experience-header, .education-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
-        
-        .experience-title, .education-title {
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-        
-        .experience-date, .education-date {
-            color: #666;
+        .date {
+            color: #7f8c8d;
             font-style: italic;
         }
-        
-        .experience-company, .education-school {
-            color: #4285f4;
-            margin-bottom: 5px;
+        ul {
+            padding-left: 20px;
         }
-        
-        .experience-location {
-            color: #666;
-            font-size: 0.9rem;
+        .project {
+            margin-bottom: 15px;
         }
-        
-        .two-column {
-            display: flex;
-            gap: 30px;
-        }
-        
-        .column {
-            flex: 1;
-        }
-        
-        /* Projects Section Styles */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        
-        .project-card {
-            background-color: #f9f9f9;
-            border-radius: 8px;
-            padding: 15px;
-            border-left: 4px solid #4285f4;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-        
         .project-title {
             font-weight: bold;
-            color: #4285f4;
-            margin-bottom: 8px;
-            font-size: 1.1rem;
         }
-        
-        .project-description {
+        /* Style for highlighted certifications */
+        .certifications-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .certifications-list li {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 10px 15px;
             margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-        
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-        
-        .tech-tag {
-            background-color: #e8f0fe;
-            color: #4285f4;
-            padding: 3px 8px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-        }
-        
-        .project-link {
-            display: inline-block;
-            margin-top: 8px;
-            color: #4285f4;
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
-        
-        .project-link:hover {
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .contact-info {
-                text-align: center;
-                margin-top: 15px;
-            }
-            
-            .two-column {
-                flex-direction: column;
-            }
-            
-            .name-title h1 {
-                font-size: 2rem;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
+            border-radius: 4px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="name-title">
-                <h1>Aqib Walayat</h1>
-                <p>Software Support | Flutter Developer | Mobile Application Developer | Full-Stack Developer</p>
-            </div>
-            <div class="contact-info">
-                <p><i class="fas fa-map-marker-alt"></i> zia msjid khokher Town, Islamabad</p>
-                <p><i class="fas fa-phone"></i> 03195668654</p>
-                <p><i class="fas fa-envelope"></i> <a href="mailto:aqibrandhawa013@gmail.com">aqibrandhawa013@gmail.com</a></p>
-                <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/aqib-walayat-2b9514247" target="_blank">linkedin.com/in/aqib-walayat</a></p>
-            </div>
-        </header>
+    <header>
+        <h1>Aqib Walayat</h1>
+        <p>Software & Business Support | Data Analytics & Big Data / AI Enthusiast</p>
+        <p>Islamabad, Pakistan</p>
         
-        <section>
-            <h2>Summary</h2>
-            <div class="summary">
-                <p>As a passionate Flutter developer from Islamabad, I specialize in building beautiful, high-performance mobile applications for Android. I hold a degree in Information Technology, which has equipped me with a strong foundation in programming and software development. With a focus on responsive design and user experience, I aim to deliver seamless applications that meet the needs of users. My experience includes collaborating with cross-functional teams to develop innovative solutions, optimize app performance, and ensure high-quality code.</p>
-                <p>I thrive in fast-paced environments and am always eager to learn new technologies and best practices in the ever-evolving world of mobile development. I'm excited to connect with fellow developers, share insights, and explore new opportunities!</p>
-            </div>
-        </section>
-        
-        <section>
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-title">Ride Sharing Application</div>
-                    <div class="project-description">A comprehensive ride-sharing platform connecting drivers and passengers with real-time GPS tracking, fare estimation, secure payment processing, and rating system for both drivers and riders.</div>
-                    <div class="project-tech">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">Google Maps API</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">MongoDB</span>
-                    </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-title">Expense Manager</div>
-                    <div class="project-description">A personal finance management app that helps users track expenses, categorize spending, set budgets, and visualize financial data through interactive charts and reports for better money management.</div>
-                    <div class="project-tech">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">SQLite</span>
-                        <span class="tech-tag">Data Visualization</span>
-                        <span class="tech-tag">Dart</span>
-                        <span class="tech-tag">REST API</span>
-                    </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-title">Real Estate Application</div>
-                    <div class="project-description">A feature-rich real estate platform for property listings, search and filtering, virtual tours, agent profiles, and appointment scheduling. Includes analytics dashboard for market insights and property valuation.</div>
-                    <div class="project-tech">
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">ASP.NET</span>
-                        <span class="tech-tag">SQL Server</span>
-                        <span class="tech-tag">API Integration</span>
-                        <span class="tech-tag">Data Analysis</span>
-                    </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-title">FBR Digital Invoicing System</div>
-                    <div class="project-description">A Windows Forms application for generating and managing FBR-compliant digital invoices with automatic tax calculations, QR code generation, and integration with FBR's online verification system for tax compliance.</div>
-                    <div class="project-tech">
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">Windows Forms</span>
-                        <span class="tech-tag">.NET Framework</span>
-                        <span class="tech-tag">SQL Server</span>
-                        <span class="tech-tag">FBR API</span>
-                    </div>
-                    <a href="#" class="project-link"><i class="fab fa-github"></i> View Code</a>
-                </div>
-            </div>
-        </section>
-        
-        <div class="two-column">
-            <div class="column">
-                <section>
-                    <h2>Experience</h2>
-                    <div class="experience-item">
-                        <div class="experience-header">
-                            <div class="experience-title">Software and Business Support Associate</div>
-                            <div class="experience-date">March 2025 - Present</div>
-                        </div>
-                        <div class="experience-company">Sidekick</div>
-                        <div class="experience-location">Islamabad, Pakistan</div>
-                    </div>
-                    <div class="experience-item">
-                        <div class="experience-header">
-                            <div class="experience-title">Flutter Developer</div>
-                            <div class="experience-date">February 2024 - August 2024</div>
-                        </div>
-                        <div class="experience-company">STEM Wizards Academia</div>
-                        <div class="experience-location">121/3 Iqbal Road, Abbottabad, KPK, Pakistan</div>
-                    </div>
-                </section>
-                
-                <section>
-                    <h2>Education</h2>
-                    <div class="education-item">
-                        <div class="education-header">
-                            <div class="education-title">BSIT, Computer and Information Sciences</div>
-                            <div class="education-date">2020 - 2024</div>
-                        </div>
-                        <div class="education-school">Arid Agriculture University</div>
-                    </div>
-                </section>
-            </div>
-            
-            <div class="column">
-                <section>
-                    <h2>Top Skills</h2>
-                    <div class="skills-container">
-                        <div class="skill-tag">Data Analysis</div>
-                        <div class="skill-tag">R (Programming Language)</div>
-                        <div class="skill-tag">Data Visualization</div>
-                        <div class="skill-tag">Flutter</div>
-                        <div class="skill-tag">ASP.NET</div>
-                        <div class="skill-tag">API Integration</div>
-                        <div class="skill-tag">HTML</div>
-                        <div class="skill-tag">PHP</div>
-                        <div class="skill-tag">C#</span>
-                        <div class="skill-tag">Front-End Development</div>
-                        <div class="skill-tag">Back-End Development</div>
-                    </div>
-                </section>
-                
-                <section>
-                    <h2>Certifications</h2>
-                    <div class="certification-item">R Essentials</div>
-                    <div class="certification-item">Python for Data Science</div>
-                </section>
-            </div>
+        <div class="contact-info">
+            <div class="contact-item">📧 aqibrandhawa013@gmail.com</div>
+            <div class="contact-item">📱 03195668654</div>
+            <div class="contact-item">📍 Zia Masjid Khokher Town, Islamabad</div>
+            <div class="contact-item">💼 <a href="https://www.linkedin.com/in/aqib-walayat-2b9514247" target="_blank">LinkedIn Profile</a></div>
+            <div class="contact-item">🌐 <a href="https://aqib1012.github.io/myportfolio.github.io/" target="_blank">Portfolio / Projects</a></div>
         </div>
-    </div>
+    </header>
+
+    <section class="section">
+        <h2>Summary</h2>
+        <p>Detail‑oriented Software & Business Support professional with a growing specialization in Data Analytics, Big Data processing, Machine Learning and Deep Learning. Proficient in Python, SQL, data cleaning & preprocessing, exploratory data analysis, and building interactive dashboards with Streamlit. Experienced in software deployment, business support operations, and delivering data-driven insights to enhance decision-making processes. Currently pursuing Big Data & AI certification to further strengthen data engineering and analytics capabilities.</p>
+    </section>
+
+    <section class="section">
+        <h2>Top Skills</h2>
+        <div class="skills-container">
+            <div class="skill">Data Analytics</div>
+            <div class="skill">Machine Learning</div>
+            <div class="skill">Deep Learning</div>
+            <div class="skill">Big Data Processing</div>
+            <div class="skill">Python</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Data Preprocessing</div>
+            <div class="skill">Exploratory Data Analysis (EDA)</div>
+            <div class="skill">Streamlit</div>
+            <div class="skill">Data Visualization</div>
+            <div class="skill">R (Programming Language)</div>
+            <div class="skill">AI Integration</div>
+            <div class="skill">LangChain</div>
+            <div class="skill">API Integration</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🏆 Certifications</h2>
+        <ul class="certifications-list">
+            <li>✅ Big Data Analytics</li>
+            <li>✅ Python for Data Science</li>
+            <li>✅ R Essentials</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>Key Projects</h2>
+        <div class="project">
+            <div class="project-title">PDF Chat Agent</div>
+            <p>RAG-based AI agent for interactive document querying (LangChain, Vector Stores, OpenAI embeddings)</p>
+        </div>
+        <div class="project">
+            <div class="project-title">ODI Cricket Analytics Dashboard</div>
+            <p>Interactive Streamlit application for cricket statistics, featuring data visualization, an AI-powered Q&A system, and automated PDF report generation.</p>
+        </div>
+        <div class="project">
+            <div class="project-title">FBR Digital Invoicing Software</div>
+            <p>Desktop application with a business intelligence dashboard for financial analysis, an AI assistant for queries, and SQL database integration for data management.</p>
+        </div>
+        <div class="project">
+            <div class="project-title">Expense Manager</div>
+            <p>Mobile application for personal finance management, featuring expense tracking, automated report generation, and analytics charts for budget optimization.</p>
+        </div>
+        <div class="project">
+            <div class="project-title">Ridesharing App</div>
+            <p>Mobile application with real-time tracking, fare calculation algorithms, and driver-passenger matching logic.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Experience</h2>
+        <div class="experience-item">
+            <h3>Sidekick</h3>
+            <p><strong>Software and Business Support Associate</strong></p>
+            <p class="date">March 2025 - Present</p>
+            <p>Islamabad, Islāmābād, Pakistan</p>
+        </div>
+        <div class="experience-item">
+            <h3>STEM Wizards Academia</h3>
+            <p><strong>Flutter Developer</strong></p>
+            <p class="date">February 2024 - August 2024</p>
+            <p>121/3 Iqbal Road, Supply Abbottabad, KPK Pakistan</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Education</h2>
+        <div class="education-item">
+            <h3>Arid Agriculture University</h3>
+            <p><strong>BSIT, Computer and Information Sciences and Support Services</strong></p>
+            <p class="date">2020 - 2024</p>
+        </div>
+    </section>
 </body>
 </html>
